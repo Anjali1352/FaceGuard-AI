@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceGuard AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">FG</div>
+            <div>
+                <h1>FaceGuard AI</h1>
+                <p>Intelligent Face Analysis System</p>
+            </div>
+        </div>
+        <span class="status"><span class="status-dot"></span> System Online</span>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">COMPUTER VISION PROJECT</p>
+                <h2>Face Detection Dashboard</h2>
+                <p>Detect faces using an image or your live camera.</p>
+            </div>
+            <div class="ai-icon">◎</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-label">Faces Detected</span>
+                <h3 id="faceCount">0</h3>
+                <p>In the latest analysis</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Detection Model</span>
+                <h3 class="model-name">OpenCV</h3>
+                <p>Haar Cascade Classifier</p>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">System Status</span>
+                <h3 class="ready">Ready</h3>
+                <p>Waiting for an image</p>
+            </div>
+        </section>
+
+        <section class="workspace">
+
+            <div class="panel controls">
+                <div class="panel-heading">
+                    <h3>Choose Input</h3>
+                    <p>Select how you want to detect faces.</p>
+                </div>
+
+                <label class="upload-box" for="imageInput">
+                    <span class="upload-icon">↑</span>
+                    <strong>Upload an image</strong>
+                    <span>Click to select JPG or PNG</span>
+                </label>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+
+                <div class="separator"><span>OR</span></div>
+
+                <button class="primary-btn" id="startCamera">
+                    Start Live Camera
+                </button>
+                <button class="secondary-btn" id="stopCamera" disabled>
+                    Stop Camera
+                </button>
+
+                <button class="detect-btn" id="captureBtn" disabled>
+                    Capture & Detect Faces
+                </button>
+
+                <div class="note">
+                    <strong>Note:</strong> Allow camera permission when your
+                    browser asks. Webcam access works on localhost.
+                </div>
+            </div>
+
+            <div class="panel preview-panel">
+                <div class="panel-heading">
+                    <h3>Detection Preview</h3>
+                    <p id="previewMessage">Your image or camera will appear here.</p>
+                </div>
+
+                <div class="preview-area">
+                    <video id="camera" autoplay playsinline hidden></video>
+                    <img id="resultImage" alt="Face detection result" hidden>
+                    <div id="emptyPreview">
+                        <div class="camera-icon">◎</div>
+                        <strong>No image selected</strong>
+                        <span>Upload an image or start your camera</span>
+                    </div>
+                </div>
+
+                <div class="result-footer">
+                    <span id="resultStatus">Waiting for input</span>
+                    <span id="resultTotal">0 faces</span>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel information">
+            <h3>Detection Information</h3>
+            <p id="detectionInfo">
+                No analysis has been performed yet.
+            </p>
+        </section>
+
+        <footer>
+            FaceGuard AI · Face Mask & Facial Emotion Detection System
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

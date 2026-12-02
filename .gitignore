@@ -8,3 +8,8 @@ __pycache__/
 instance/
 uploads/*
 !uploads/.gitkeep
+app_emotion_backup.py
+mask_test_result.jpg
+test_emotion.py
+test_face.jpg
+test_mask.py
